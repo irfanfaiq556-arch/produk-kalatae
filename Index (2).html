@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KALATAE — Corduroy Urban Sling Bag | Jakarta</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        cream: '#F6F4EF',
+                        surface: '#FFFFFF',
+                        navy: '#141B29',
+                        charcoal: '#1E1D1B',
+                        taupe: '#6D4C3D',
+                        olive: '#4A5745',
+                        wa: '#25D366',
+                        waDark: '#1EB956',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Efek ring aktif pada tombol pilihan warna */
+        .color-ring {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .color-ring.active {
+            box-shadow: 0 0 0 2px #F6F4EF, 0 0 0 4px #141B29;
+            transform: scale(1.08);
+        }
+        .modal-backdrop {
+            backdrop-filter: blur(6px);
+        }
+    </style>
+</head>
+<body class="bg-cream text-charcoal font-sans antialiased selection:bg-taupe selection:text-white">
+
+    <!-- ==================== HEADER / NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-charcoal/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+            <!-- K Monogram Arch Logo & Brand KALATAE -->
+            <a href="#beranda" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-t-full rounded-b-lg bg-navy text-cream flex items-center justify-center shadow-sm border border-charcoal/15 transition-transform group-hover:scale-105">
+                    <span class="font-serif font-bold text-xl tracking-wide leading-none">K</span>
+                </div>
+                <div class="leading-tight">
+                    <span class="block font-serif font-bold text-lg sm:text-xl tracking-[0.2em] text-navy">KALATAE</span>
+                    <span class="block text-[10px] font-semibold uppercase tracking-[0.22em] text-taupe">Jakarta</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-charcoal/75">
+                <a href="#produk" class="hover:text-navy transition-colors">Produk</a>
+                <a href="#spesifikasi" class="hover:text-navy transition-colors">Spesifikasi</a>
+                <a href="#checkout" class="hover:text-navy transition-colors">Beli Langsung</a>
+            </nav>
+
+            <!-- CTA Navbar -->
+            <div class="flex items-center gap-2.5">
+                <a href="https://wa.me/6285881843137?text=Halo%20KALATAE%2C%20saya%20ingin%20bertanya%20mengenai%20Kalatae%20Corduroy%20Urban%20Sling%20Bag."
+                   target="_blank" rel="noopener noreferrer"
+                   class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-wa hover:bg-waDark text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.17 1.6 5.99L0 24l6.21-1.63a11.94 11.94 0 0 0 5.85 1.49h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.2-3.52-8.41Z"/></svg>
+                    <span>Chat WA</span>
+                </a>
+                <a href="#checkout" class="inline-flex items-center justify-center px-4 py-2 rounded-full bg-navy hover:bg-taupe text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm">
+                    Pesan Sekarang
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="beranda">
+        <!-- ==================== SINGLE PRODUCT SHOWCASE ==================== -->
+        <section id="produk" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-14">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+
+                <!-- Kolom Kiri: Galeri Foto Lokal Bersih -->
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="relative rounded-3xl overflow-hidden bg-[#EAE7E1] border border-charcoal/10 aspect-square shadow-md">
+                        <!-- Foto utama tas (tanpa fallback URL online acak) -->
+                        <img
+                            id="productImage"
+                            src="tas-hitam.jpg"
+                            alt="Kalatae Corduroy Urban Sling Bag"
+                            class="w-full h-full object-cover transition-all duration-300"
+                            onload="hideMainPlaceholder()"
+                            onerror="showMainPlaceholder('tas-hitam.jpg')"
+                        />
+
+                        <!-- Placeholder bersih jika file lokal belum diletakkan di folder yang sama -->
+                        <div id="mainPlaceholder" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-8 bg-[#EAE7E1] text-charcoal/70">
+                            <div class="w-16 h-16 rounded-2xl border-2 border-dashed border-charcoal/25 flex items-center justify-center mb-4">
+                                <svg class="w-8 h-8 text-charcoal/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                            <p class="font-serif font-bold text-navy text-lg mb-1">Foto Belum Ditemukan</p>
+                            <p id="mainPlaceholderText" class="text-sm text-charcoal/65 max-w-xs leading-relaxed">
+                                Simpan <code class="px-1.5 py-0.5 rounded bg-white border border-charcoal/15 font-mono text-xs text-navy">tas-hitam.jpg</code> di folder yang sama dengan <code class="font-mono text-xs text-navy">index.html</code>.
+                            </p>
+                        </div>
+
+                        <!-- Badge Varian Warna Aktif -->
+                        <span id="colorBadge" class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-navy/85 backdrop-blur-sm text-white text-xs font-semibold tracking-wide shadow">
+                            Obsidian Black
+                        </span>
+
+                        <!-- Badge Status Ready Stock -->
+                        <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-navy text-[11px] font-bold uppercase tracking-wider border border-charcoal/10">
+                            Ready Stock
+                        </span>
+                    </div>
+
+                    <!-- 3 Thumbnail Pilihan Warna -->
+                    <div class="grid grid-cols-3 gap-3">
+                        <button type="button" onclick="selectColor('obsidian')" id="thumb-obsidian"
+                                class="thumb-btn rounded-2xl overflow-hidden border-2 border-navy bg-[#EAE7E1] aspect-square relative transition-all">
+                            <img src="tas-hitam.jpg" alt="Obsidian Black" class="w-full h-full object-cover"
+                                 onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                            <div class="hidden w-full h-full flex flex-col items-center justify-center p-2 text-center bg-[#1F1F1F] text-white/90">
+                                <span class="text-[10px] font-mono opacity-80 mb-1">tas-hitam.jpg</span>
+                                <span class="text-[11px] font-semibold">Obsidian Black</span>
+                            </div>
+                            <span class="absolute bottom-0 inset-x-0 bg-navy/80 text-white text-[10px] sm:text-[11px] font-semibold py-1 text-center backdrop-blur-sm">
+                                Obsidian Black
+                            </span>
+                        </button>
+
+                        <button type="button" onclick="selectColor('earth')" id="thumb-earth"
+                                class="thumb-btn rounded-2xl overflow-hidden border border-charcoal/15 bg-[#EAE7E1] aspect-square relative transition-all hover:border-taupe">
+                            <img src="tas-coklat.jpg" alt="Earth Brown" class="w-full h-full object-cover"
+                                 onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                            <div class="hidden w-full h-full flex flex-col items-center justify-center p-2 text-center bg-[#6D4C3D] text-white/90">
+                                <span class="text-[10px] font-mono opacity-80 mb-1">tas-coklat.jpg</span>
+                                <span class="text-[11px] font-semibold">Earth Brown</span>
+                            </div>
+                            <span class="absolute bottom-0 inset-x-0 bg-taupe/85 text-white text-[10px] sm:text-[11px] font-semibold py-1 text-center backdrop-blur-sm">
+                                Earth Brown
+                            </span>
+                        </button>
+
+                        <button type="button" onclick="selectColor('olive')" id="thumb-olive"
+                                class="thumb-btn rounded-2xl overflow-hidden border border-charcoal/15 bg-[#EAE7E1] aspect-square relative transition-all hover:border-olive">
+                            <img src="tas-olive.jpg" alt="Olive Moss — Double Pocket" class="w-full h-full object-cover"
+                                 onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                            <div class="hidden w-full h-full flex flex-col items-center justify-center p-2 text-center bg-[#4A5745] text-white/90">
+                                <span class="text-[10px] font-mono opacity-80 mb-1">tas-olive.jpg</span>
+                                <span class="text-[11px] font-semibold leading-tight">Olive Moss · Double Pocket</span>
+                            </div>
+                            <span class="absolute bottom-0 inset-x-0 bg-olive/90 text-white text-[10px] sm:text-[11px] font-semibold py-1 text-center backdrop-blur-sm leading-tight">
+                                Olive Moss · Double Pocket
+                            </span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Info Produk & Kontrol -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-taupe/10 border border-taupe/20 text-xs font-semibold text-taupe uppercase tracking-wider mb-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-taupe"></span>
+                            Dikirim dari Jakarta · Official Store
+                        </div>
+
+                        <h1 class="font-serif text-3xl sm:text-4xl font-bold text-navy leading-tight">
+                            Kalatae Corduroy Urban Sling Bag
+                        </h1>
+
+                        <p id="productDesc" class="mt-3 text-sm sm:text-base text-charcoal/70 leading-relaxed">
+                            Tas selempang berbahan corduroy premium dengan tekstur lembut dan jahitan rapi. Ringan, fungsional, dan cocok untuk aktivitas harian—mulai dari kampus, kerja santai, hingga hangout.
+                        </p>
+                    </div>
+
+                    <!-- Harga Dinamis -->
+                    <div class="flex flex-wrap items-baseline gap-3 pb-5 border-b border-charcoal/10">
+                        <span id="priceDisplay" class="text-3xl font-extrabold text-navy">Rp129.000</span>
+                        <span id="strikePriceDisplay" class="text-sm text-charcoal/45 line-through">Rp169.000</span>
+                        <span id="discountBadge" class="px-2.5 py-0.5 rounded-full bg-taupe/15 text-taupe text-xs font-bold">Hemat 24%</span>
+                        <span id="variantTag" class="hidden px-2.5 py-0.5 rounded-full bg-olive/15 text-olive text-xs font-bold">Edisi Double Pocket</span>
+                    </div>
+
+                    <!-- Pilihan 3 Warna -->
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="font-bold text-navy">Pilih Warna:</span>
+                            <span id="selectedColorName" class="text-taupe font-semibold">Obsidian Black</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <button type="button" aria-label="Obsidian Black" onclick="selectColor('obsidian')" id="swatch-obsidian"
+                                    class="color-ring active w-10 h-10 rounded-full bg-[#1F1F1F] border border-black/20"></button>
+                            <button type="button" aria-label="Earth Brown" onclick="selectColor('earth')" id="swatch-earth"
+                                    class="color-ring w-10 h-10 rounded-full bg-[#6D4C3D] border border-black/20"></button>
+                            <button type="button" aria-label="Olive Moss" onclick="selectColor('olive')" id="swatch-olive"
+                                    class="color-ring w-10 h-10 rounded-full bg-[#4A5745] border border-black/20"></button>
+                        </div>
+                    </div>
+
+                    <!-- Pengatur Jumlah -->
+                    <div class="space-y-2">
+                        <span class="block text-sm font-bold text-navy">Jumlah Pesanan</span>
+                        <div class="inline-flex items-center rounded-xl border border-charcoal/15 bg-white shadow-sm">
+                            <button type="button" onclick="changeQty(-1)" class="w-11 h-11 text-lg font-semibold text-navy hover:bg-cream rounded-l-xl transition-colors">−</button>
+                            <span id="qtyDisplay" class="w-12 text-center font-bold text-sm text-navy">1</span>
+                            <button type="button" onclick="changeQty(1)" class="w-11 h-11 text-lg font-semibold text-navy hover:bg-cream rounded-r-xl transition-colors">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Tombol CTA Utama -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                        <a href="#checkout"
+                           class="flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-navy hover:bg-taupe text-white text-sm font-bold transition-colors shadow-md">
+                            Bayar Langsung di Web
+                        </a>
+                        <button type="button" onclick="chatWhatsApp()"
+                                class="flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-wa hover:bg-waDark text-white text-sm font-bold transition-colors shadow-md">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.17 1.6 5.99L0 24l6.21-1.63a11.94 11.94 0 0 0 5.85 1.49h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.2-3.52-8.41Z"/></svg>
+                            Chat WhatsApp Dulu
+                        </button>
+                    </div>
+
+                    <!-- Highlight Keunggulan Singkat -->
+                    <div class="grid grid-cols-3 gap-3 pt-4 border-t border-charcoal/10 text-center">
+                        <div class="p-3 rounded-2xl bg-white border border-charcoal/10">
+                            <p class="text-xs font-bold text-navy">Jakarta</p>
+                            <p class="text-[11px] text-charcoal/60">Lokasi Seller</p>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-white border border-charcoal/10">
+                            <p class="text-xs font-bold text-navy">3 Warna</p>
+                            <p class="text-[11px] text-charcoal/60">Edisi Corduroy</p>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-white border border-charcoal/10">
+                            <p class="text-xs font-bold text-navy">Direct WA</p>
+                            <p class="text-[11px] text-charcoal/60">Fast Response</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SPESIFIKASI PRODUK ==================== -->
+        <section id="spesifikasi" class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+            <div class="bg-white border border-charcoal/10 rounded-3xl p-6 sm:p-9 shadow-sm">
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-taupe mb-1">Detail & Ukuran</p>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy mb-6">Spesifikasi Produk</h2>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-10 text-sm">
+                    <div class="flex justify-between pb-3 border-b border-charcoal/10">
+                        <span class="text-charcoal/60">Brand</span>
+                        <span class="font-bold text-navy">KALATAE</span>
+                    </div>
+                    <div class="flex justify-between pb-3 border-b border-charcoal/10">
+                        <span class="text-charcoal/60">Material</span>
+                        <span class="font-bold text-navy">Corduroy Premium + Furing</span>
+                    </div>
+                    <div class="flex justify-between pb-3 border-b border-charcoal/10">
+                        <span class="text-charcoal/60">Dimensi</span>
+                        <span class="font-bold text-navy">24 × 15 × 7 cm</span>
+                    </div>
+                    <div class="flex justify-between pb-3 border-b border-charcoal/10">
+                        <span class="text-charcoal/60">Tali Selempang</span>
+                        <span class="font-bold text-navy">Webbing Adjustable</span>
+                    </div>
+                    <div class="flex justify-between pb-3 border-b border-charcoal/10">
+                        <span class="text-charcoal/60">Sistem Penutup</span>
+                        <span class="font-bold text-navy">Flap + Snap Button</span>
+                    </div>
+                    <div class="flex justify-between pb-3 border-b border-charcoal/10">
+                        <span class="text-charcoal/60">Desain Saku</span>
+                        <span id="specPocket" class="font-bold text-navy">Single Flap Pocket</span>
+                    </div>
+                    <div class="flex justify-between pb-3 border-b border-charcoal/10">
+                        <span class="text-charcoal/60">Pengiriman</span>
+                        <span class="font-bold text-navy">Dari Jakarta ke Seluruh Indonesia</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CHECKOUT / PAYMENT LANGSUNG ==================== -->
+        <section id="checkout" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 pb-20">
+            <div class="bg-white border border-charcoal/10 rounded-3xl p-6 sm:p-9 shadow-sm">
+                <div class="mb-7">
+                    <p class="text-xs font-bold uppercase tracking-[0.2em] text-taupe mb-1">Order Langsung</p>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy">Checkout & Pembayaran</h2>
+                    <p class="text-sm text-charcoal/65 mt-1.5">
+                        Lengkapi alamat pengiriman dan pilih metode pembayaran (<strong>QRIS / Transfer Bank / E-Wallet</strong>). Setelah selesai, kirim konfirmasi langsung ke WhatsApp kami.
+                    </p>
+                </div>
+
+                <form id="checkoutForm" onsubmit="handleCheckout(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Form Data Pembeli -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-navy mb-1.5" for="buyerName">Nama Lengkap</label>
+                                <input required id="buyerName" type="text" placeholder="Contoh: Budi Santoso"
+                                       class="w-full px-4 py-3 rounded-xl border border-charcoal/15 text-sm focus:outline-none focus:border-navy transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-navy mb-1.5" for="buyerPhone">Nomor WhatsApp</label>
+                                <input required id="buyerPhone" type="tel" placeholder="0812xxxxxxxx"
+                                       class="w-full px-4 py-3 rounded-xl border border-charcoal/15 text-sm focus:outline-none focus:border-navy transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-navy mb-1.5" for="buyerAddress">Alamat Pengiriman Lengkap</label>
+                            <textarea required id="buyerAddress" rows="3" placeholder="Nama jalan, nomor rumah, kecamatan, kota, kode pos"
+                                      class="w-full px-4 py-3 rounded-xl border border-charcoal/15 text-sm focus:outline-none focus:border-navy transition-colors"></textarea>
+                        </div>
+
+                        <div>
+                            <span class="block text-xs font-bold text-navy mb-2">Metode Pembayaran</span>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+                                <label class="flex items-center gap-2.5 p-3.5 rounded-xl border border-charcoal/15 cursor-pointer has-[:checked]:border-navy has-[:checked]:bg-cream transition-colors">
+                                    <input type="radio" name="paymentMethod" value="QRIS" checked class="accent-navy">
+                                    <span class="font-semibold text-navy">QRIS</span>
+                                </label>
+                                <label class="flex items-center gap-2.5 p-3.5 rounded-xl border border-charcoal/15 cursor-pointer has-[:checked]:border-navy has-[:checked]:bg-cream transition-colors">
+                                    <input type="radio" name="paymentMethod" value="Transfer Bank (BCA/BRI)" class="accent-navy">
+                                    <span class="font-semibold text-navy">Transfer Bank</span>
+                                </label>
+                                <label class="flex items-center gap-2.5 p-3.5 rounded-xl border border-charcoal/15 cursor-pointer has-[:checked]:border-navy has-[:checked]:bg-cream transition-colors">
+                                    <input type="radio" name="paymentMethod" value="E-Wallet (DANA/GoPay/OVO)" class="accent-navy">
+                                    <span class="font-semibold text-navy">E-Wallet</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ringkasan Pesanan -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-cream border border-charcoal/10 rounded-2xl p-5 sm:p-6 space-y-4">
+                            <h3 class="font-bold text-base text-navy">Ringkasan Pesanan</h3>
+
+                            <div class="text-sm space-y-2.5 pb-4 border-b border-charcoal/10">
+                                <div class="flex justify-between gap-2">
+                                    <span class="text-charcoal/60">Produk</span>
+                                    <span class="font-semibold text-navy text-right">Kalatae Corduroy Sling Bag</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-charcoal/60">Warna</span>
+                                    <span id="summaryColor" class="font-semibold text-navy">Obsidian Black</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-charcoal/60">Harga Satuan</span>
+                                    <span id="summaryUnitPrice" class="font-semibold text-navy">Rp129.000</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-charcoal/60">Jumlah</span>
+                                    <span id="summaryQty" class="font-semibold text-navy">1 pcs</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-charcoal/60">Dikirim Dari</span>
+                                    <span class="font-semibold text-navy">Jakarta</span>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-between items-baseline">
+                                <span class="text-sm font-bold text-navy">Total Pembayaran</span>
+                                <span id="summaryTotal" class="text-2xl font-extrabold text-navy">Rp129.000</span>
+                            </div>
+
+                            <button type="submit"
+                                    class="w-full py-3.5 rounded-xl bg-navy hover:bg-taupe text-white text-sm font-bold transition-colors shadow-sm">
+                                Buat Pesanan & Instruksi Bayar
+                            </button>
+
+                            <button type="button" onclick="chatWhatsApp()"
+                                    class="w-full py-3 rounded-xl border-2 border-wa text-waDark bg-white hover:bg-wa hover:text-white text-sm font-bold transition-colors">
+                                Tanya Dulu via WhatsApp
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== MODAL INSTRUKSI PEMBAYARAN ==================== -->
+    <div id="paymentModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy/60 modal-backdrop p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 space-y-4 shadow-2xl border border-charcoal/10">
+            <div class="flex items-start justify-between">
+                <div>
+                    <h3 class="font-serif text-xl font-bold text-navy">Instruksi Pembayaran</h3>
+                    <p class="text-xs text-charcoal/60 mt-0.5">Pesanan KALATAE siap dikonfirmasi</p>
+                </div>
+                <button type="button" onclick="closeModal()" aria-label="Tutup"
+                        class="w-8 h-8 rounded-full bg-cream text-charcoal hover:bg-charcoal/10 flex items-center justify-center text-lg leading-none">&times;</button>
+            </div>
+
+            <div id="modalDetails" class="text-sm bg-cream rounded-2xl p-4 space-y-1.5 border border-charcoal/10 text-charcoal/85"></div>
+
+            <p class="text-xs text-charcoal/65 leading-relaxed">
+                Klik tombol WhatsApp di bawah untuk menerima QRIS / nomor rekening pembayaran resmi sekaligus mengonfirmasi pesanan pengiriman dari Jakarta.
+            </p>
+
+            <div class="grid grid-cols-1 gap-2.5 pt-1">
+                <button type="button" id="confirmWaBtn"
+                        class="w-full py-3.5 rounded-xl bg-wa hover:bg-waDark text-white text-sm font-bold transition-colors shadow-sm">
+                    Konfirmasi & Kirim ke WhatsApp
+                </button>
+                <button type="button" onclick="closeModal()"
+                        class="w-full py-2.5 rounded-xl border border-charcoal/15 text-sm font-semibold text-charcoal hover:bg-cream transition-colors">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-navy text-cream/80 border-t border-white/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-t-full rounded-b-md bg-cream text-navy flex items-center justify-center font-serif font-bold text-sm">K</div>
+                <span><strong class="text-white tracking-[0.15em]">KALATAE</strong> — Jakarta, Indonesia</span>
+            </div>
+            <div>
+                WhatsApp:
+                <a href="https://wa.me/6285881843137" target="_blank" rel="noopener noreferrer" class="text-white font-semibold hover:text-wa transition-colors">
+                    +62 858-8184-3137
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <button type="button" onclick="chatWhatsApp()" aria-label="Chat WhatsApp KALATAE"
+            class="fixed bottom-5 right-5 z-40 flex items-center gap-2 bg-wa hover:bg-waDark text-white px-4 py-3.5 rounded-full shadow-xl transition-transform hover:scale-105">
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.17 1.6 5.99L0 24l6.21-1.63a11.94 11.94 0 0 0 5.85 1.49h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.2-3.52-8.41Z"/></svg>
+        <span class="hidden sm:inline text-sm font-bold">Chat WA</span>
+    </button>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        const WA_NUMBER = '6285881843137';
+
+        // Data 3 varian warna — HANYA menggunakan nama file lokal bersih tanpa URL online acak
+        const COLORS = {
+            obsidian: {
+                name: 'Obsidian Black',
+                badge: 'Obsidian Black',
+                price: 129000,
+                strikePrice: 169000,
+                discount: 'Hemat 24%',
+                pocketSpec: 'Single Flap Pocket',
+                showVariantTag: false,
+                desc: 'Tas selempang berbahan corduroy premium dengan tekstur lembut dan jahitan rapi. Ringan, fungsional, dan cocok untuk aktivitas harian—mulai dari kampus, kerja santai, hingga hangout.',
+                waNote: '',
+                file: 'tas-hitam.jpg'
+            },
+            earth: {
+                name: 'Earth Brown',
+                badge: 'Earth Brown',
+                price: 129000,
+                strikePrice: 169000,
+                discount: 'Hemat 24%',
+                pocketSpec: 'Single Flap Pocket',
+                showVariantTag: false,
+                desc: 'Tas selempang berbahan corduroy premium warna cokelat tanah yang hangat dan elegan. Ringan, fungsional, dan cocok untuk aktivitas harian—mulai dari kampus, kerja santai, hingga hangout.',
+                waNote: '',
+                file: 'tas-coklat.jpg'
+            },
+            olive: {
+                name: 'Olive Moss — Edisi Double Pocket',
+                badge: 'Olive Moss · Double Pocket',
+                price: 149000,
+                strikePrice: 189000,
+                discount: 'Hemat 21%',
+                pocketSpec: 'Double Pocket (2 Saku Depan)',
+                showVariantTag: true,
+                desc: 'Varian spesial warna hijau olive dengan desain Double Pocket (2 saku depan fungsional) untuk ruang penyimpanan ekstra—memudahkan organisasi HP, dompet, charger, dan aksesoris harian.',
+                waNote: ' (Edisi Double Pocket)',
+                file: 'tas-olive.jpg'
+            }
+        };
+
+        let selectedColorKey = 'obsidian';
+        let qty = 1;
+
+        function formatRupiah(num) {
+            return 'Rp' + num.toLocaleString('id-ID');
+        }
+
+        function showMainPlaceholder(filename) {
+            const img = document.getElementById('productImage');
+            const placeholder = document.getElementById('mainPlaceholder');
+            const text = document.getElementById('mainPlaceholderText');
+            img.classList.add('hidden');
+            text.innerHTML = `Simpan <code class="px-1.5 py-0.5 rounded bg-white border border-charcoal/15 font-mono text-xs text-navy">${filename}</code> di folder yang sama dengan <code class="font-mono text-xs text-navy">index.html</code>.`;
+            placeholder.classList.remove('hidden');
+        }
+
+        function hideMainPlaceholder() {
+            const img = document.getElementById('productImage');
+            const placeholder = document.getElementById('mainPlaceholder');
+            img.classList.remove('hidden');
+            placeholder.classList.add('hidden');
+        }
+
+        function updateSummary() {
+            const color = COLORS[selectedColorKey];
+            document.getElementById('qtyDisplay').textContent = qty;
+            document.getElementById('summaryQty').textContent = qty + ' pcs';
+            document.getElementById('summaryColor').textContent = color.name;
+            document.getElementById('summaryUnitPrice').textContent = formatRupiah(color.price);
+            document.getElementById('summaryTotal').textContent = formatRupiah(qty * color.price);
+        }
+
+        function selectColor(key) {
+            selectedColorKey = key;
+            const color = COLORS[key];
+            const img = document.getElementById('productImage');
+
+            // Reset visibility lalu muat file lokal
+            hideMainPlaceholder();
+            img.onerror = function () { showMainPlaceholder(color.file); };
+            img.onload = function () { hideMainPlaceholder(); };
+            img.src = color.file;
+
+            // Update label, harga dinamis, deskripsi & spesifikasi
+            document.getElementById('colorBadge').textContent = color.badge;
+            document.getElementById('selectedColorName').textContent = color.name;
+            document.getElementById('priceDisplay').textContent = formatRupiah(color.price);
+            document.getElementById('strikePriceDisplay').textContent = formatRupiah(color.strikePrice);
+            document.getElementById('discountBadge').textContent = color.discount;
+            document.getElementById('productDesc').textContent = color.desc;
+            document.getElementById('specPocket').textContent = color.pocketSpec;
+
+            const variantTag = document.getElementById('variantTag');
+            variantTag.classList.toggle('hidden', !color.showVariantTag);
+
+            // Update active ring pada color swatches
+            document.querySelectorAll('.color-ring').forEach(el => el.classList.remove('active'));
+            document.getElementById('swatch-' + key).classList.add('active');
+
+            // Update active border thumbnail
+            document.querySelectorAll('.thumb-btn').forEach(btn => {
+                btn.classList.remove('border-2', 'border-navy');
+                btn.classList.add('border', 'border-charcoal/15');
+            });
+            const activeThumb = document.getElementById('thumb-' + key);
+            activeThumb.classList.remove('border', 'border-charcoal/15');
+            activeThumb.classList.add('border-2', 'border-navy');
+
+            updateSummary();
+        }
+
+        function changeQty(delta) {
+            qty = Math.max(1, qty + delta);
+            updateSummary();
+        }
+
+        function chatWhatsApp() {
+            const color = COLORS[selectedColorKey];
+            const total = formatRupiah(qty * color.price);
+            const text = `Halo KALATAE, saya mau tanya / pesan:\n• Produk: Kalatae Corduroy Urban Sling Bag${color.waNote}\n• Warna: ${color.name}\n• Jumlah: ${qty} pcs (${total})\n• Pengiriman dari Jakarta`;
+            window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        function handleCheckout(e) {
+            e.preventDefault();
+            const name = document.getElementById('buyerName').value.trim();
+            const phone = document.getElementById('buyerPhone').value.trim();
+            const address = document.getElementById('buyerAddress').value.trim();
+            const method = document.querySelector('input[name="paymentMethod"]:checked').value;
+            const color = COLORS[selectedColorKey];
+            const total = formatRupiah(qty * color.price);
+
+            document.getElementById('modalDetails').innerHTML = `
+                <div><strong>Produk:</strong> Kalatae Corduroy Urban Sling Bag${color.waNote}</div>
+                <div><strong>Warna:</strong> ${color.name}</div>
+                <div><strong>Jumlah:</strong> ${qty} pcs</div>
+                <div><strong>Total:</strong> ${total}</div>
+                <div><strong>Metode Bayar:</strong> ${method}</div>
+                <div><strong>Penerima:</strong> ${name} (${phone})</div>
+                <div><strong>Alamat:</strong> ${address}</div>
+            `;
+
+            const waMessage = `Halo KALATAE, saya sudah checkout dari web:\n• Nama: ${name}\n• No HP: ${phone}\n• Alamat: ${address}\n• Produk: Kalatae Corduroy Urban Sling Bag${color.waNote}\n• Warna: ${color.name}\n• Jumlah: ${qty} pcs\n• Metode Bayar: ${method}\n• Total: ${total}\nMohon kirimkan detail pembayaran / QRIS-nya ya.`;
+            document.getElementById('confirmWaBtn').onclick = () => {
+                window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waMessage)}`, '_blank');
+            };
+
+            const modal = document.getElementById('paymentModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('paymentModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Tutup modal saat klik area luar
+        document.getElementById('paymentModal').addEventListener('click', (e) => {
+            if (e.target.id === 'paymentModal') closeModal();
+        });
+
+        updateSummary();
+    </script>
+</body>
+</html>
